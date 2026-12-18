@@ -1,0 +1,475 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f4;
+    color: #1f1f1f;
+    overflow-x: hidden;
+}
+
+.site-header {
+    position: relative;
+    z-index: 1000;
+    background: linear-gradient(90deg, #a10202 0%, #be0000 100%);
+    padding: 14px 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.site-header .container-fluid {
+    position: relative;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 140px;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.brand-logo:hover {
+    transform: scale(1.08);
+}
+
+.menu-toggle {
+    width: 48px;
+    height: 44px;
+    background: transparent;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.menu-toggle:hover {
+    background-color: rgba(255, 203, 5, 0.2);
+    transform: scale(1.05);
+}
+
+.menu-toggle span {
+    width: 23px;
+    height: 3px;
+    background-color: #ffffff;
+    border-radius: 5px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+.main-nav {
+    width: 100%;
+    flex-basis: 100%;
+    margin-top: 15px;
+    background-color: #8f0000;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.main-nav.collapsing {
+    opacity: 0;
+    transition: height 0.35s ease, opacity 0.35s ease;
+}
+
+.main-nav.show {
+    animation: menuFade 0.35s ease forwards;
+}
+
+.nav-menu-content {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 5px;
+}
+
+.main-nav a {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.96rem;
+    padding: 12px 16px;
+    border-radius: 7px;
+    transition: color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: #ffcb05;
+    background-color: rgba(255, 255, 255, 0.12);
+    transform: translateX(7px);
+}
+
+@keyframes menuFade {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main,
+aside,
+footer {
+    padding: 20px 30px;
+}
+
+.estilo-de-banner {
+    padding: 0 !important;
+    margin: 0;
+}
+
+.banner-container {
+    width: 100%;
+    max-height: 450px;
+    overflow: hidden;
+}
+
+.banner-img {
+    width: 100%;
+    height: auto;
+    max-height: 450px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.banner-img:hover {
+    transform: scale(1.025);
+}
+
+.contenido-layout {
+    padding: 30px;
+    align-items: flex-start;
+}
+
+.columna-izquierda {
+    min-width: 0;
+}
+
+.info-section {
+    background-color: #1b2cc1;
+    color: #f4f4f4;
+    padding: 25px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-section:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.info-section h2,
+.seccion-novedades h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.info-section p {
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.seccion-novedades {
+    margin-top: 25px;
+}
+
+.seccion-novedades h2 {
+    color: #a10202;
+}
+
+.articulo-simple {
+    height: 100%;
+    padding: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: 2px solid #d4d1d1;
+    border-radius: 8px;
+    background-color: #ffffff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.articulo-simple:hover {
+    transform: translateY(-7px);
+    border-color: #ffcb05;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+.articulo-simple h3 {
+    color: #a10202;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.articulo-simple p {
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.noticias-aside {
+    background-color: #a10202;
+    color: #f4f4f4;
+    padding: 25px;
+    margin-top: 10px;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.noticias-aside:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.noticias-aside h3 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.noticias-aside p {
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.articulo-principal {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.articulo-principal h2 {
+    color: #a10202;
+    margin-bottom: 20px;
+}
+
+.video-maqueta {
+    width: 100%;
+    border: 2px solid #333333;
+    background-color: #000000;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+.info-aside,
+.info-asider {
+    border: 3px solid #ffcb05;
+    background-color: #f9f9f9;
+    padding: 20px;
+    margin: 0;
+    border-radius: 8px;
+}
+
+.info-asider {
+    border-color: #a10202;
+}
+
+.info-aside h3 {
+    margin-bottom: 20px;
+}
+
+.columna-derecha {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.noticias-aside2,
+.noticias-aside3,
+.noticias-aside4,
+.noticias-aside5,
+.noticias-aside6 {
+    padding: 15px;
+    color: #f4f4f4;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.noticias-aside2 {
+    background-color: #40014a;
+}
+
+.noticias-aside3 {
+    background-color: #6c037d;
+}
+
+.noticias-aside4 {
+    background-color: #9203a8;
+}
+
+.noticias-aside5 {
+    background-color: #b603d2;
+}
+
+.noticias-aside6 {
+    background-color: #d403f4;
+}
+
+.noticias-aside2:hover,
+.noticias-aside3:hover,
+.noticias-aside4:hover,
+.noticias-aside5:hover,
+.noticias-aside6:hover {
+    transform: translateY(-5px);
+}
+
+footer {
+    background-color: #1b2cc1;
+    color: #ffffff;
+    margin-top: 30px;
+    border-top: 4px solid #ffcb05;
+    padding: 25px 20px;
+}
+
+footer p,
+footer address {
+    margin: 0;
+}
+
+footer address {
+    margin-top: 8px;
+}
+
+footer address a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer address a:hover {
+    color: #ffcb05;
+}
+
+@media (max-width: 768px) {
+    .site-header {
+        padding: 12px 16px;
+    }
+
+    .brand-logo {
+        width: 115px;
+    }
+
+    .contenido-layout {
+        padding: 18px;
+    }
+
+    main,
+    aside {
+        padding: 15px;
+    }
+
+    .info-section {
+        padding: 20px;
+    }
+
+    .info-section h2,
+    .seccion-novedades h2 {
+        font-size: 1.3rem;
+    }
+
+    .banner-container {
+        max-height: 300px;
+    }
+
+    .banner-img {
+        height: 240px;
+        object-fit: cover;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand-logo {
+        width: 100px;
+    }
+
+    .menu-toggle {
+        width: 43px;
+        height: 40px;
+    }
+
+    .contenido-layout {
+        padding: 12px;
+    }
+
+    .articulo-simple {
+        padding: 16px;
+    }
+
+    .noticias-aside {
+        padding: 18px;
+    }
+
+    .banner-img {
+        height: 180px;
+    }
+}
+
+.animacion-entrada {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.animacion-entrada.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.elemento-activo {
+    transform: scale(0.97) !important;
+}
+
+.imagen-carrusel {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+}
+
+#carruselPokemon {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+    .imagen-carrusel {
+        height: 240px;
+    }
+}
